@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tổng hợp ảnh và video cả lớp</title>
+<style>
+:root{--bg:#fff7f3;--tx:#3a2420;--ac:#d9453b;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1514;--tx:#f6e9e5;--ac:#ff7a6e}}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:20px 16px 48px}
+h1{text-align:center;color:var(--ac)}
+.back{display:inline-block;padding:8px 16px;border:2px solid var(--ac);border-radius:99px;color:var(--ac);text-decoration:none;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;cursor:zoom-in;display:block}
+#v{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+#v video{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;display:block}
+dialog{border:0;padding:0;background:none;max-width:96vw;max-height:94vh;cursor:zoom-out}
+dialog img{display:block;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(0,0,0,.9)}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← Về trang kỷ yếu</a>
+<h1>Tổng hợp ảnh và video cả lớp</h1>
+<h2>Ảnh</h2>
+<div class="grid" id="g"></div>
+<h2>Video</h2>
+<div class="grid" id="v"></div>
+</main>
+<dialog id="lb"><img alt="Ảnh phóng to"></dialog>
+<script>
+/* Muốn thêm ảnh hoặc video: thêm đường dẫn file vào hai danh sách dưới đây */
+const ANH=[
+"picture/1797862203753_792152243834065453_949089846653894904_622dfde72ee5ba552e7615140447e447.jpg",
+"picture/1797862614168_792152243834065453_949089846653894904_7860892b4c2bf67b95ac153ded5cbfae.jpg",
+"picture/1797862614313_792152243834065453_949089846653894904_2034613c083613c17d7f79f6e9c41df1.jpg",
+"picture/1797862614438_792152243834065453_949089846653894904_34d24e01cc65d4d696abcaf609cb450c.jpg",
+"picture/1797862614586_792152243834065453_949089846653894904_a1cb89709e615f761c5fc2e89b430e5a.jpg",
+"picture/1797862614695_792152243834065453_949089846653894904_38fdd3b518cc765950c537863cc3c1ec.jpg",
+"picture/1797862614861_792152243834065453_949089846653894904_b47a7171628261495f4b94f74f394f03.jpg",
+"picture/1797862614953_792152243834065453_949089846653894904_7ed49188b5f0cff173cbbcb2fd50ab47.jpg",
+"picture/1797862846738_792152243834065453_949089846653894904_8e712e61f7a98ebfe0feb81fbf227cc9.jpg",
+"picture/IMG20260418102918.jpg",
+"picture/IMG20260418142044.jpg",
+"picture/IMG20260418174202.jpg",
+"picture/IMG20260419062108.jpg",
+"picture/IMG20260419062827.jpg",
+"picture/IMG20260419063047.jpg",
+"picture/IMG20260419063605.jpg",
+"picture/IMG20260419063958.jpg",
+"picture/IMG20260419064355.jpg",
+"picture/IMG_20261221_204726.jpg",
+"picture/IMG_20261221_204732.jpg",
+"picture/IMG_20261221_204743.jpg",
+"picture/IMG_20261221_204750.jpg",
+"picture/IMG_20261221_204756.jpg",
+"picture/IMG_20261221_204859.jpg",
+"picture/IMG_20261221_204944.jpg",
+"picture/IMG_20261221_205034.jpg",
+"picture/IMG_20261221_205116.jpg",
+"tulieu_l10/1797930131145_792152243834065453_949089846653894904_f1b0cf1441f3da3e17fafdf46d562b00.jpg",
+"tulieu_l10/1797931007675_792152243834065453_949089846653894904_318856dbf6701d615e5f12cfb04f9786.jpg",
+"tulieu_11/1797930131222_792152243834065453_949089846653894904_9a70d23638e37d0df8f14fe4d2edc719.jpg",
+];
+const VIDEO=[
+"video/7323642f-00dd-4c39-9038-7647def33b9c.mp4",
+"video/VIDEO_DOWNLOAD_1776598896829_1797860932076.mp4",
+"picture/1797862748509_792152243834065453_949089846653894904.mp4",
+"tulieu_l10/1797930235262_792152243834065453_949089846653894904.mp4"
+];
+const lb=document.getElementById("lb");
+lb.onclick=()=>lb.close();
+ANH.forEach(p=>{const i=new Image();i.loading="lazy";i.alt="Ảnh của lớp";i.src=p;i.onerror=()=>i.remove();i.onclick=()=>{lb.firstChild.src=p;lb.showModal()};document.getElementById("g").append(i)});
+VIDEO.forEach(p=>{const v=document.createElement("video");v.controls=true;v.playsInline=true;v.preload="metadata";v.src=p;v.onerror=()=>v.remove();v.onplay=()=>document.querySelectorAll("video").forEach(o=>{if(o!==v)o.pause()});document.getElementById("v").append(v)});
+</script>
+</body>
+</html>
